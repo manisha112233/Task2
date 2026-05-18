@@ -1,0 +1,12 @@
+body {
+    background: #e6e6e6;
+    font-family: Arial, sans-serif;
+}
+
+.outer-box {
+    width: 650px;
+    margin: 40px auto;
+    padding: 15px;
+    border: 2px solid #b5655c;
+    background: #f8eaea;
+}

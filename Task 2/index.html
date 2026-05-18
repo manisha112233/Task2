@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .form-box {
+            background: #ffffff;
+            padding: 25px;
+            border: 2px aquamarine;
+        }
+
+        .form-title {
+            background:lightblue;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            
+        }
+
+        label {
+            width: 130px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px aquamarine;
+            background: #d3c6c6;
+        }
+
+        .gender label {
+
+            display: flex;
+            width: auto;
+            margin-right: 30px;
+            
+        }
+
+        .error {
+            color:green;
+            font-size: 13px;
+            margin-left: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #d78a82;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="outer-box">
+    <div class="form-box">
+
+        <div class="form-title">FORM</div>
+
+        <form onsubmit="return validateForm()">
+
+            <div class="row">
+                <label><b>Full Name:-</b></label>
+                <input type="text" id="name">
+            </div>
+            <div class="error" id="nameError"></div>
+
+            <div class="row">
+                <label><b>Email:-</b></label>
+                <input type="text" id="email">
+            </div>
+            <div class="error" id="emailError"></div>
+
+            <div class="row">
+                <label><b>Password:-</b></label>
+                <input type="password" id="password">
+            </div>
+            <div class="error" id="passwordError"></div>
+
+            <div class="row gender">
+                <label><b>Gender:-</b></label>
+                <label><input type="radio" name="gender"> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Others</label>
+            </div>
+            <div class="error" id="genderError"></div>
+
+            <div class="row">
+                <label><b>Course</b></label>
+                <select id="course">
+                    <option value="">Select Course</option>
+                    <option>BICTE</option>
+                    <option>BCA</option>
+                    <option>BIT</option>
+                </select>
+            </div>
+            <div class="error" id="courseError"></div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+
+    let valid = true;
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let course = document.getElementById("course").value;
+    let gender = document.querySelector('input[name="gender"]:checked');
+
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Full name is required";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        document.getElementById("emailError").innerHTML = "Email is required";
+        valid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Invalid email format";
+        valid = false;
+    }
+
+    if (password === "") {
+        document.getElementById("passwordError").innerHTML = "Password is required";
+        valid = false;
+    } else if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (!gender) {
+        document.getElementById("genderError").innerHTML = "Please select gender";
+        valid = false;
+    }
+
+    if (course === "") {
+        document.getElementById("courseError").innerHTML = "Please select a course";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
